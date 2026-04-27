@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour toi ❤️</title>
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<style>
+
+    #popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+#popup.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  text-align: center;
+}
+    
+    #final {
+  height: 100vh;
+  font-size: 24px;
+  padding: 20px;
+}
+
+#final.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+    #letterText {
+  max-width: 400px;
+  margin: 20px auto;
+  font-size: 18px;
+  line-height: 1.5;
+}
+    #answers button {
+  display: block;
+  margin: 10px auto;
+  width: 250px;
+  border-radius: 20px;
+}
+  body {
+    font-family: Arial;
+    text-align: center;
+    background: #ffe6f0;
+  }
+
+  .hidden { display: none; }
+
+  button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    background: pink;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  #emoji {
+    font-size: 40px;
+    position: absolute;
+    cursor: pointer;
+  }
+  #letters {
+  text-align: center;
+  padding-top: 50px;
+}
+
+.envelopes {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+  .envelope {
+  font-size: 60px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.envelope:hover {
+  transform: scale(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1. Accueil -->
+<div id="home">
+  <h1>J’ai une surprise pour toi 💕</h1>
+  <button onclick="startGame()">Commencer</button>
+</div>
+
+<!-- 2. Jeu emoji -->
+<div id="game" class="hidden">
+  <h2>Attrape le cœur ❤️</h2>
+  <div id="emoji">❤️</div>
+</div>
+
+<!-- 3. Quiz -->
+<div id="quiz" class="hidden">
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+</div>
+
+<!-- 4. Enveloppes -->
+<div id="letters" class="hidden">
+  <h2>Ouvre les enveloppes 💌</h2>
+
+  <div class="envelopes">
+    <div class="envelope" onclick="openPopup('Depuis que tu es dans ma vie, tout est devenu plus beau. Même les choses les plus simples ont changé… juste parce que je les vis avec toi. J’aime nos moments, nos discussions, nos petits délires… tout ce qui fait “nous”. Et honnêtement, je ne me vois plus avancer sans toi aujourd’hui. ❤️')">💌</div>
+
+    <div class="envelope" onclick="openPopup('J’aime la personne que je suis quand je suis avec toi. Tu me rends plus heureuse, plus légère… et surtout plus moi-même. Avec toi je me sens bien, je me sens en sécurité, et ça c’est quelque chose de vraiment précieux pour moi. 🥰')">💌</div>
+
+    <div class="envelope" onclick="openPopup('Peu importe ce qu’on traverse, je sais que je veux que ce soit avec toi. Parce que même dans les moments compliqués, je nous choisis. Tu es mon évidence, celle que je n’ai jamais cherchée mais que je suis tellement heureuse d’avoir trouvée. 💕')">💌</div>
+
+    <div class="envelope" onclick="openPopup('Je ne te le dis peut-être pas assez, mais je t’aime profondément. Pas juste pour ce que tu fais, mais pour qui tu es. Et chaque jour, je suis reconnaissante de t’avoir dans ma vie… parce que tu es vraiment quelqu’un d’unique pour moi. ❤️')">💌</div>
+  </div>
+
+  <button onclick="showFinal()">Continuer</button>
+</div>
+<div id="popup" class="hidden">
+  <div class="popup-content">
+    <p id="popupText"></p>
+    <button onclick="closePopup()">Fermer 💕</button>
+  </div>
+</div>
+
+<!-- 5. Message final -->
+<div id="final" class="hidden">
+  <h2 id="finalText">Attends…</h2>
+</div>
+
+<script>
+/* --- Navigation --- */
+function startGame() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+   // 🎵 lancer la musique
+  const music = document.getElementById("music");
+  music.play();
+  moveEmoji();
+}
+
+
+
+/* --- Jeu emoji --- */
+const emoji = document.getElementById("emoji");
+
+function moveEmoji() {
+  const x = Math.random() * window.innerWidth * 0.8;
+  const y = Math.random() * window.innerHeight * 0.6;
+  emoji.style.left = x + "px";
+  emoji.style.top = y + "px";
+}
+
+emoji.onclick = () => {
+  document.getElementById("game").classList.add("hidden");
+  startQuiz();
+};
+
+setInterval(moveEmoji, 1500);
+
+/* --- Quiz --- */
+const questions = [
+  {
+    q: "Tu aimes lire les livres ?  💭",
+    a: ["Oui ❤️", "Non 😏", "A ton avis ? 🥰"]
+  },
+  {
+    q: "Le jour où tu es entré pour t'assoir avec moi en cours, et je t'ai posée cette question, tu m'as repondu par un 'Oui', alors que je savais que tu t'en foutais des livres, juste parce que tu voulais parler avec moi et me faire plaisir avec ta reponse, c'est vrai ou pas  ? 🙄 ",
+    a: ["Oui 🙄 je voulais seulement disucter avec toi 🥰", "Non, pour de vrai j'aime bien lire les livre 😏"]
+  },
+ {
+  q: "Le jour où tu voulais m'apprendre l'algorithmique à la bibliothèque tu te rappelle ? 💫",
+  a: ["Oui 😍", "Non 🙄"],
+  message: "En vrai je voulais juste passer du temps avec toi… je m'en foutais complètement de l'algorithmique. La seule chose qui m'a fait plaisir, c'était quand tu m'as tenu la main pour la première fois pour me montrer comment dessiner 🥰"
+},
+{
+  q: "Tu te rappelles le jour où tu m'avais dit 'Houda je veux être avec toi', et je t'ai répondu que j'avais peur de m'engager ? ",
+  a: ["Oui 🙄"],
+  message: "En vrai ça aurait été la chose la plus malheureuse dans ma vie si je ne me suis pas engagée avec toi ❤️ La plus belle chose que j'ai faite dans ma vie c'est que j'ai écoutée mon coeur et pas mon cerveau ❤️"
+},
+{
+  q: "Tu te rappelles le jour où tu m'avais dit que tu vas aller au Canana et qu'on a pas arreté de pleurer tout les deux ? ",
+  a: ["Oui 🙄"],
+  message: "C'était la nuit la plus dure de ma vie, j'avais encore plus mal au coeur quand je t'ai vu pleurer avec moi 💔 "
+},
+{
+  q: "Tu te rappelles tout les moments qu'on a passé ensemble ? les nuits qu'on passé ensemble à discuter, les calins, les bisous, les anniversaires, et memes les disputes ",
+  a: ["Oui 🙄"],
+  message: "C'était les jours les plus beaux de ma vie ❤️ Chaque instant que j'ai passé avec toi est gravé dans ma mémoire❤️"
+}
+];
+
+let current = 0;
+
+function startQuiz() {
+  document.getElementById("quiz").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById("question").innerText = q.q;
+
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.a.forEach(answer => {
+    const btn = document.createElement("button");
+    btn.innerText = answer;
+    btn.onclick = nextQuestion;
+    answersDiv.appendChild(btn);
+  });
+}
+
+function nextQuestion() {
+  const q = questions[current];
+
+  // 👉 Si la question a un message
+  if (q.message) {
+    document.getElementById("question").innerText = q.message;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    // 👉 bouton continuer
+    const btn = document.createElement("button");
+    btn.innerText = "Continuer 💕";
+    btn.onclick = goNext;
+
+    answersDiv.appendChild(btn);
+
+  } else {
+    goNext();
+  }
+}
+function goNext() {
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("letters").classList.remove("hidden");
+  }
+}
+/* --- Enveloppes --- */
+function openLetter(el, text) {
+  document.getElementById("letterText").innerText = text;
+}
+
+/* --- Final --- */
+function showFinal() {
+  document.getElementById("letters").classList.add("hidden");
+
+  const final = document.getElementById("final");
+  const text = document.getElementById("finalText");
+
+  final.classList.remove("hidden");
+  window.scrollTo(0, 0);
+
+  // Étape 1
+  text.innerText = "Attends…";
+
+  setTimeout(() => {
+    // Étape 2
+    text.innerText = "J’ai encore quelque chose à te dire… 💭";
+  }, 1500);
+
+  setTimeout(() => {
+    // Étape 3 (le vrai message ❤️)
+    text.innerHTML = "Peu importe ce que la vie nous réserve, je veux que tu restes toi-même et que tu n’oublies jamais que je t’aime… et que je t’aimerai toute ma vie, encore plus chaque jour.<br><br>Je t’aime profondément. Merci d’être dans ma vie, merci d’être toi… et surtout merci de m’aimer. ❤️<br><br>Certe je ne te le dis pas souvent, mais Nhabek ❤️";
+  }, 3000);
+}
+</script>
+<script>
+setInterval(() => {
+  // 👉 Vérifie si on est sur la page d'accueil
+  const homeVisible = !document.getElementById("home").classList.contains("hidden");
+  
+  if (!homeVisible) return;
+
+  const heart = document.createElement("div");
+  heart.innerText = "❤️";
+  heart.style.position = "fixed";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = "-20px";
+  heart.style.fontSize = "20px";
+  heart.style.pointerEvents = "none";
+
+  document.body.appendChild(heart);
+
+  let fall = setInterval(() => {
+    heart.style.top = (heart.offsetTop + 5) + "px";
+
+    if (heart.offsetTop > window.innerHeight) {
+      heart.remove();
+      clearInterval(fall);
+    }
+  }, 30);
+
+}, 500);
+
+function openPopup(text) {
+  document.getElementById("popupText").innerText = text;
+
+  const popup = document.getElementById("popup");
+  popup.classList.remove("hidden");
+  popup.classList.add("active");
+}
+
+function closePopup() {
+  const popup = document.getElementById("popup");
+  popup.classList.add("hidden");
+  popup.classList.remove("active");
+}
+</script>
+
+</body>
+</html>
